@@ -171,14 +171,6 @@
         "padding_bottom": 0
       }
     },
-    "lc_guidance": {
-      "type": "lc-collection-guidance",
-      "settings": {
-        "section_width": "fluid_container",
-        "padding_top": 30,
-        "padding_bottom": 10
-      }
-    },
     "lc_table": {
       "type": "lc-collection-table",
       "settings": {
@@ -189,6 +181,14 @@
         "section_width": "container",
         "padding_top": 30,
         "padding_bottom": 30
+      }
+    },
+    "lc_guidance": {
+      "type": "lc-collection-guidance",
+      "settings": {
+        "section_width": "fluid_container",
+        "padding_top": 30,
+        "padding_bottom": 10
       }
     },
     "lc_size_table": {
@@ -249,8 +249,8 @@
   "order": [
     "banner",
     "slideshow_GxPDUG",
-    "lc_guidance",
     "main",
+    "lc_guidance",
     "lc_table",
     "lc_size_table",
     "lc_faq",
