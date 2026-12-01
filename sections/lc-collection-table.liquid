@@ -10,12 +10,15 @@
   in the collection by the SKU in its Model text, e.g. "17 Bottle (LJ17VN2ZBU)". A matched row
   links to the product and shows the product's current price; an unmatched row shows its own
   text, unlinked, with the Price typed in the entry.
+  The footnote comes from custom.comparison_table_note (multi-line text) when set,
+  otherwise from the section's Footnote setting.
 {%- endcomment -%}
 {%- liquid
   assign section_st = section.settings
   assign section_width = section_st.section_width
   assign table_title = collection.metafields.custom.comparison_table_title.value | default: section_st.heading
   assign table_items = collection.metafields.custom.comparison_table.value
+  assign table_note = collection.metafields.custom.comparison_table_note.value | default: section_st.footnote
   assign show_cavity = section_st.show_cavity
 
   assign show_table = false
@@ -210,8 +213,8 @@
               {%- endif -%}
             </tbody>
           </table>
-          {%- if section_st.footnote != blank -%}
-            <p class="lc-compare__footnote">{{ section_st.footnote }}</p>
+          {%- if table_note != blank -%}
+            <p class="lc-compare__footnote">{{ table_note | escape | newline_to_br }}</p>
           {%- endif -%}
         </div>
       </div>
@@ -262,6 +265,7 @@
       "type": "textarea",
       "id": "footnote",
       "label": "Footnote",
+      "info": "Used when the collection has no Comparison Table Note metafield.",
       "default": "*Bottle capacity is based on standard 750 ml Bordeaux bottles. Wider bottles, such as Burgundy, Champagne and Pinot, take more space and reduce capacity."
     },
     {
