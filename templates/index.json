@@ -26,8 +26,15 @@
         },
         "scrolling_text_ghnUBA": {
           "type": "scrolling_text",
+          "disabled": true,
           "settings": {
             "content": "5-Year Compressor Warranty"
+          }
+        },
+        "scrolling_text_WPm7zT": {
+          "type": "scrolling_text",
+          "settings": {
+            "content": "5-year compressor warranty, extended to 6 years on registration"
           }
         },
         "scrolling_text_FacFzn": {
@@ -48,6 +55,7 @@
         "scrolling_text_hzAcGk",
         "scrolling_text_3BU3P9",
         "scrolling_text_ghnUBA",
+        "scrolling_text_WPm7zT",
         "scrolling_text_FacFzn",
         "scrolling_text_TDrxmD"
       ],
