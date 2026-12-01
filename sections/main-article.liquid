@@ -43,7 +43,9 @@
             <div class="article_meta lh-normal flex flex-wrap align-center justify-content-center mt-15 container-min">
               <div class="article-card-author dot-between inline-flex align-center">
                 {{- 'blog_post.post_by' | t }}
-                <span class="primary-color heading_weight ms-5">{{ article.author }}</span>
+                <span class="primary-color heading_weight ms-5">
+                  {{- article.metafields.custom.author_name.value | default: article.author | escape -}}
+                </span>
               </div>
               <div
                 class="article-card-date dot-between inline-flex align-center"
@@ -546,7 +548,7 @@
     "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "author": {
       "@type": "Person",
-      "name": {{ article.author | json }}
+      "name": {{ article.metafields.custom.author_name.value | default: article.author | json }}
     },
     "publisher": {
       "@type": "Organization",

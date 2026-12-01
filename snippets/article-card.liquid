@@ -102,7 +102,9 @@
           <div class="blog-posts-author">
             <span>
               {{- 'blog_post.post_by' | t }}
-              <span class="primary-color heading_weight">{{ article.author }}</span>
+              <span class="primary-color heading_weight">
+                {{- article.metafields.custom.author_name.value | default: article.author | escape -}}
+              </span>
             </span>
           </div>
         {%- endif -%}
