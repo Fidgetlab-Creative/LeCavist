@@ -683,6 +683,7 @@
           "type": "heading",
           "settings": {
             "heading": "Wine Cabinets and Wine Fridges for Australian Homes",
+            "heading_tag": "h1",
             "font_size": 36,
             "font_weight": "heading_weight",
             "uppercase": false,

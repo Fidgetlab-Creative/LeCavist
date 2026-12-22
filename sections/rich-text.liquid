@@ -45,7 +45,8 @@
         -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h2
+            {%- assign heading_tag = block_st.heading_tag | default: 'h2' -%}
+            <{{ heading_tag }}
               class="mt-0 sec__content-heading heading-letter-spacing  {% if scroll_animation != 'none' %} scroll-trigger {{ scroll_animation }}{% endif %} {{ mb_custom }} {{ uppercase }} {{ fs_custom }} {{ font_weight }}"
               style="
                 --font-size: {{ block_st.font_size }};--space-bottom: {{ block_st.spacing_bottom }}; {%- if scroll_animation != 'none' -%}
@@ -55,7 +56,7 @@
               {{ block.shopify_attributes }}
             >
               {{ block_st.heading }}
-            </h2>
+            </{{ heading_tag }}>
           {%- when 'subheading' -%}
             <div
               class="sec__content-subheading heading-color  {% if scroll_animation != 'none' %} scroll-trigger {{ scroll_animation }}{% endif %} {{ mb_custom }} {{ uppercase }} {{ fs_custom }} {{ font_weight }}"
@@ -330,6 +331,18 @@
           "id": "heading",
           "label": "t:sections.all.contents.heading.label",
           "default": "Talk about your brand"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading tag",
+          "info": "Use H1 for only one heading per page.",
+          "default": "h2",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" }
+          ]
         },
         {
           "type": "range",
