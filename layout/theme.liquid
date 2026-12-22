@@ -47,8 +47,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {{- page_title -}}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- comment -%} Skip the store-name suffix when the SEO title already names the brand. {%- endcomment -%}
-      {%- unless page_title contains shop.name or page_title contains 'LeCavist' %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- liquid
+        assign show_shop_suffix = true
+        if page_title contains shop.name
+          assign show_shop_suffix = false
+        elsif request.page_type == 'index' and page_title contains 'LeCavist'
+          # Home page only: skip the store-name suffix when the SEO title already names the brand.
+          assign show_shop_suffix = false
+        endif
+      -%}
+      {%- if show_shop_suffix %} &ndash; {{ shop.name }}{% endif -%}
     </title>
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
